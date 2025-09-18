@@ -1,0 +1,26 @@
+{# Page heading for the list of tasks #}
+<h1>Task List</h1>
+{# Link to the page where users can create a new task #}
+<a href="{% url 'task_create' %}">Create Task</a>
+
+<ul>
+  {# Loop over the "tasks" variable passed from the view #}
+  {% for task in tasks %}
+  <li>
+    {# Output the task title. {{ ... }} prints a variable's value #}
+    {{task.title}} - 
+    {# Show different text depending on the task's completion status #}
+    {% if task.is_completed %}
+      Completed
+    {% else %}
+      Not Completed
+    {% endif %}
+    {# Build URLs using the task's id as a path parameter #}
+    <a href="{% url 'task_toggle' task.id %}">Toggle</a>
+    <a href="{% url 'task_delete' task.id %}">Delete</a>
+  </li>
+  {% empty %}
+  {# This runs if there are no tasks in the list #}
+  <li>No tasks yet. Try creating one!</li>
+  {% endfor %}
+</ul>

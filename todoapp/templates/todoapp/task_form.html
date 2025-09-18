@@ -1,0 +1,10 @@
+{# Simple form for creating a new task #}
+<h2>Create Task</h2>
+{# method="post" sends data securely to the server (not in the URL) #}
+<form method="post">
+  {# CSRF protection token required for POST forms in Django #}
+  {% csrf_token %}
+  {# The input name="title" must match what the view expects: request.POST.get('title') #}
+  <input type="text" name="title" placeholder="Task Title" />
+  <button type="submit">Create</button>
+</form>

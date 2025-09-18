@@ -1,0 +1,6 @@
+{# Page heading shown on the homepage #}
+<h1>Todo App</h1>
+{# The {% url %} tag builds the correct link by the URL name from urls.py #}
+<a href="{% url 'task_list' %}">Task List</a>
+{# Link to the page where you can add a new task #}
+<a href="{% url 'task_create' %}">Create Task</a>
